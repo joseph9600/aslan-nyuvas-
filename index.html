@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galatasaray SK - Tarihi Şampiyonluklar Müzesi</title>
+  <style>
+    :root {
+      --gs-red: #a90432;
+      --gs-dark-red: #7a0223;
+      --gs-yellow: #fdb912;
+      --bg-dark: #111114;
+      --card-bg: #1c1c21;
+      --text-light: #f4f4f6;
+      --text-muted: #a0a0ab;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--gs-dark-red) 0%, var(--gs-red) 65%, #c88a04 100%);
+      text-align: center;
+      padding: 3.5rem 1rem;
+      border-bottom: 4px solid var(--gs-yellow);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .stars {
+      color: var(--gs-yellow);
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+      color: #ffe8a3;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-top: 3px solid var(--gs-yellow);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gs-yellow);
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text-light);
+      border: 1px solid #32323a;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gs-yellow);
+    }
+
+    .filter-btn.active {
+      background: var(--gs-red);
+      border-color: var(--gs-yellow);
+      color: #fff;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #32323a;
+      background: var(--card-bg);
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--gs-yellow);
+    }
+
+    .championship-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .champ-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--card-bg);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      border-left: 5px solid var(--gs-red);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .champ-item:hover {
+      transform: translateX(4px);
+      background: #24242b;
+    }
+
+    .champ-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      min-width: 210px;
+      text-align: center;
+    }
+
+    .badge-avrupa {
+      background: #fdb912;
+      color: #111114;
+    }
+
+    .badge-lig {
+      background: #a90432;
+      color: #ffffff;
+    }
+
+    .badge-turkiye {
+      background: #2b5876;
+      color: #ffffff;
+    }
+
+    .badge-super {
+      background: #3a3a45;
+      color: #fdb912;
+      border: 1px solid #fdb912;
+    }
+
+    .champ-season {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .champ-detail {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <h1>GALATASARAY SK</h1>
+    <p>1905'ten Günümüze Tarihi Şampiyonluklar ve Kupalar Arşivi</p>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Avrupa Kupası</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">26</span>
+        <span class="stat-label">Süper Lig</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">19</span>
+        <span class="stat-label">Türkiye Kupası</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">17</span>
+        <span class="stat-label">TFF Süper Kupa</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-filter="all">Tümü (64)</button>
+        <button class="filter-btn" data-filter="avrupa">Avrupa Kupaları (2)</button>
+        <button class="filter-btn" data-filter="lig">Süper Lig (26)</button>
+        <button class="filter-btn" data-filter="turkiye">Türkiye Kupası (19)</button>
+        <button class="filter-btn" data-filter="super">Süper Kupa (17)</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Yıl, sezon veya kupa ara (örn: 2000, Süper Lig)...">
+    </section>
+
+    <section class="championship-list" id="championshipList"></section>
+  </main>
+
+  <footer>
+    <p>Galatasaray Spor Kulübü Tarihi Şampiyonluklar Arşivi</p>
+  </footer>
+
+  <script>
+    const championships = [
+      // AVRUPA KUPALARI
+      { category: "avrupa", badgeClass: "badge-avrupa", type: "UEFA Süper Kupası Şampiyonluğu", season: "2000", detail: "Real Madrid 1-2 Galatasaray (Altın Gol)" },
+      { category: "avrupa", badgeClass: "badge-avrupa", type: "UEFA Kupası Şampiyonluğu", season: "1999-2000", detail: "Galatasaray 0-0 Arsenal (Penaltılarla 4-1)" },
+
+      // SÜPER LİG ŞAMPİYONLUKLARI (26)
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2025-2026", detail: "26. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2024-2025", detail: "25. Lig Şampiyonluğu (5. Yıldız)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2023-2024", detail: "24. Lig Şampiyonluğu (102 Puan Rekoru)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2022-2023", detail: "23. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2018-2019", detail: "22. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2017-2018", detail: "21. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2014-2015", detail: "20. Lig Şampiyonluğu (4. Yıldız)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2012-2013", detail: "19. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2011-2012", detail: "18. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2007-2008", detail: "17. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2005-2006", detail: "16. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "2001-2002", detail: "15. Lig Şampiyonluğu (3. Yıldız)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1999-2000", detail: "14. Lig Şampiyonluğu (Üst üste 4. kez)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1998-1999", detail: "13. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1997-1998", detail: "12. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1996-1997", detail: "11. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1993-1994", detail: "10. Lig Şampiyonluğu (2. Yıldız)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1992-1993", detail: "9. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1987-1988", detail: "8. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1986-1987", detail: "7. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1972-1973", detail: "6. Lig Şampiyonluğu (Üst üste 3. kez)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1971-1972", detail: "5. Lig Şampiyonluğu (1. Yıldız)" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1970-1971", detail: "4. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1968-1969", detail: "3. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1962-1963", detail: "2. Lig Şampiyonluğu" },
+      { category: "lig", badgeClass: "badge-lig", type: "Süper Lig Şampiyonluğu", season: "1961-1962", detail: "1. Lig Şampiyonluğu" },
+
+      // TÜRKİYE KUPASI ŞAMPİYONLUKLARI (19)
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2024-2025", detail: "Trabzonspor 0-3 Galatasaray" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2018-2019", detail: "Akhisarspor 1-3 Galatasaray" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2015-2016", detail: "Galatasaray 1-0 Fenerbahçe" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2014-2015", detail: "Galatasaray 3-2 Bursaspor" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2013-2014", detail: "Galatasaray 1-0 Eskişehirspor" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "2004-2005", detail: "Galatasaray 5-1 Fenerbahçe" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1999-2000", detail: "Antalyaspor 3-5 Galatasaray" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1998-1999", detail: "Galatasaray 0-0 / 2-0 Beşiktaş" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1995-1996", detail: "Galatasaray 1-0 / 1-1 Fenerbahçe" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1992-1993", detail: "Galatasaray 1-0 / 2-2 Beşiktaş" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1990-1991", detail: "Galatasaray 3-1 Ankaragücü" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1984-1985", detail: "Trabzonspor 1-2 / 0-0 Galatasaray" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1981-1982", detail: "Galatasaray 3-0 / 1-2 Ankaragücü" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1975-1976", detail: "Trabzonspor 1-0 / 0-1 Galatasaray (Pen. 5-4)" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1972-1973", detail: "Galatasaray 3-1 / 1-1 Ankaragücü" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1965-1966", detail: "Galatasaray 1-0 Beşiktaş" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1964-1965", detail: "Galatasaray 0-0 / 1-0 Fenerbahçe" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1963-1964", detail: "Altay 0-0 Galatasaray (Hükmen)" },
+      { category: "turkiye", badgeClass: "badge-turkiye", type: "Türkiye Kupası Şampiyonluğu", season: "1962-1963", detail: "Galatasaray 2-1 / 2-1 Fenerbahçe (İlk Kupa)" },
+
+      // TFF SÜPER KUPA / CUMHURBAŞKANLIĞI KUPASI (17)
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2023", detail: "Galatasaray 3-0 Fenerbahçe (Hükmen)" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2019", detail: "Galatasaray 1-0 Akhisarspor" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2016", detail: "Beşiktaş 1-1 Galatasaray (Pen. 0-3)" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2015", detail: "Galatasaray 1-0 Bursaspor" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2013", detail: "Galatasaray 1-0 Fenerbahçe" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2012", detail: "Galatasaray 3-2 Fenerbahçe" },
+      { category: "super", badgeClass: "badge-super", type: "TFF Süper Kupa Şampiyonluğu", season: "2008", detail: "Galatasaray 2-1 Kayserispor" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1997", detail: "Galatasaray 2-1 Kocaelispor" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1996", detail: "Galatasaray 3-0 Fenerbahçe" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1993", detail: "Galatasaray 2-0 Beşiktaş" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1991", detail: "Beşiktaş 0-1 Galatasaray" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1988", detail: "Galatasaray 2-0 Sakaryaspor" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1987", detail: "Galatasaray 3-2 Gençlerbirliği" },
+      { category: "super", badgeClass: "badge-super", type: "Devlet Başkanlığı Kupası Şampiyonluğu", season: "1982", detail: "Beşiktaş 0-2 Galatasaray" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1972", detail: "Galatasaray 3-0 Ankaragücü" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1969", detail: "Galatasaray 2-0 Göztepe" },
+      { category: "super", badgeClass: "badge-super", type: "Cumhurbaşkanlığı Kupası Şampiyonluğu", season: "1966", detail: "Galatasaray 2-0 Beşiktaş (İlk Kupa)" }
+    ];
+
+    const listContainer = document.getElementById("championshipList");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function renderList() {
+      listContainer.innerHTML = "";
+
+      const filtered = championships.filter(item => {
+        const matchesCategory = currentFilter === "all" || item.category === currentFilter;
+        const text = `${item.type} ${item.season} ${item.detail}`.toLowerCase();
+        const matchesSearch = text.includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="champ-item">Aramanıza uygun şampiyonluk kaydı bulunamadı.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "champ-item";
+        row.innerHTML = `
+          <div class="champ-left">
+            <span class="badge ${item.badgeClass}">${item.type}</span>
+            <span class="champ-season">${item.season}</span>
+          </div>
+          <div class="champ-detail">${item.detail}</div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderList();
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
